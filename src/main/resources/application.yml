@@ -1,0 +1,19 @@
+nbp:
+  api:
+    base-url: https://api.nbp.pl/api/exchangerates
+    rates-url: /tables/c/
+
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+currency:
+  processing:
+    cron: "*/5 * * * * *"
+
+rabbit:
+  rates-queue-name: rates_queue
+
