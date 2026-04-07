@@ -9,7 +9,7 @@ import java.util.List;
 @FeignClient(value = "nbpApiClient", url = "${nbp.api.base-url}")
 public interface NbpApiClient {
 
-    @GetMapping("${nbp.api.rates-url}")
+    @GetMapping(path = "${nbp.api.rates-url}")
     List<CurrencyRatesTableDto> getRates();
 
 }

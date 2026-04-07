@@ -1,6 +1,9 @@
+server:
+  port: 8081
+
 nbp:
   api:
-    base-url: https://api.nbp.pl/api/exchangerates
+    base-url: http://api.nbp.pl/api/exchangerates
     rates-url: /tables/c/
 
 spring:

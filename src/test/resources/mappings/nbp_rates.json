@@ -1,11 +1,11 @@
 {
   "request": {
     "method": "GET",
-    "url": "/tables/C"
+    "url": "/tables/c/"
   },
   "response": {
     "status": 200,
-    "body": "[ {   \"table\": \"C\",   \"no\": \"150/C/NBP/2025\",   \"tradingDate\": \"2025-07-18\",   \"effectiveDate\": \"2025-07-19\",   \"rates\": [ {   \"currency\": \"euro\",   \"code\": \"EUR\",   \"bid\": 4.2345,   \"ask\": 4.3456 }   ] }\n    ]",
+    "body": "[ {   \"table\": \"c\",   \"no\": \"150/C/NBP/2025\",   \"tradingDate\": \"2025-07-18\",   \"effectiveDate\": \"2025-07-19\",   \"rates\": [ {   \"currency\": \"euro\",   \"code\": \"EUR\",   \"bid\": 4.2345,   \"ask\": 4.3456 }   ] }\n    ]",
     "headers":{
       "Content-Type": "application/json"
     }

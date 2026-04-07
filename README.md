@@ -1,5 +1,5 @@
 1 currency-provider
-- aplikacja ma za zadanie cyklicznie (co 5 minut) pobierać informacje
+- aplikacja ma za zadanie cyklicznie (co 5 sekund) pobierać informacje
   na temat kursów walut z zewnętrznego api (przykładowo NBP).
 - po pobraniu informacji o kursach kupna i sprzedaży każdej waluty
   przekazuje na kolejkę (przykładowo RabbitMQ) wiadomości z danymi

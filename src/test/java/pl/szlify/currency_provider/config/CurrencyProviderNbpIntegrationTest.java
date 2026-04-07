@@ -1,8 +1,5 @@
 package pl.szlify.currency_provider.config;
 
-import com.github.tomakehurst.wiremock.WireMockServer;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,20 +10,18 @@ import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.ContextConfiguration;
-import pl.szlify.currency_provider.services.CurrencyProcessingService;
 import pl.szlify.currency_provider.models.CurrencyRatesDto;
+import pl.szlify.currency_provider.services.CurrencyProcessingService;
 
 import java.math.BigDecimal;
 
-import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @ActiveProfiles("test")
 @Import(RabbitTestConfiguration.class)
 @AutoConfigureWireMock(port = 9999)
-public class CurrencyProviderNbpIntegrationTest {
+class CurrencyProviderNbpIntegrationTest {
 
     @Autowired
     private CurrencyProcessingService currencyProcessingService;
@@ -44,16 +39,12 @@ public class CurrencyProviderNbpIntegrationTest {
         assertThat(received).isNotNull();
         assertThat(received.getCode()).isEqualTo("EUR");
         assertThat(received.getCurrency()).isEqualTo("euro");
-        assertThat(received.getBid()).isEqualTo(BigDecimal.valueOf(4.2345));
+        assertThat(received.getBid()).isEqualByComparingTo("4.2345");
     }
+//    static class Initializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+//        @Override public void initialize(ConfigurableApplicationContext context) {
+//            TestPropertyValues.of( "nbp.api.base-url=http://localhost:9561", "nbp.api.rates-url=/tables/c/" ).applyTo(context.getEnvironment());
+//        }
+//    }
 
-    static class Initializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
-        @Override
-        public void initialize(ConfigurableApplicationContext context) {
-            TestPropertyValues.of(
-                    "nbp.api.base-url=http://localhost:9561",
-                    "nbp.api.rates-url=/tables/c/"
-            ).applyTo(context.getEnvironment());
-        }
-    }
 }

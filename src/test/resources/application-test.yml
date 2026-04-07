@@ -1,3 +1,8 @@
 nbp:
   api:
-    base-url: localhost:9999
+    base-url: http://localhost:9999
+    rates-url: /tables/c/
+spring:
+  task:
+    scheduling:
+      enabled: false

@@ -7,8 +7,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
+import pl.szlify.currency_provider.config.RabbitMQProperties;
 import pl.szlify.currency_provider.config.RabbitTestConfiguration;
 //import pl.szlify.currency_provider.container.RabbitTestContainter;
+import pl.szlify.currency_provider.container.RabbitTestContainter;
 import pl.szlify.currency_provider.models.CurrencyRatesDto;
 
 import java.math.BigDecimal;
@@ -17,18 +19,24 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 @SpringBootTest
 @ActiveProfiles("test")
-@Import(RabbitTestConfiguration.class)
-public class CurrencyProviderTest {
+public class CurrencyRateSenderIntegrationTest implements RabbitTestContainter {
+
+    @Autowired
+    private CurrencyRateSender currencyRateSender;
+
+    @Autowired
+    private RabbitMQProperties properties;
+
     @Autowired
     private RabbitTemplate rabbitTemplate;
 
-    @BeforeEach
-    void clearQueue() {
-
-        while (rabbitTemplate.receive("rates_queue") != null) {
-
-        }
-    }
+//    @BeforeEach
+//    void clearQueue() {
+//
+//        while (rabbitTemplate.receive("rates_queue") != null) {
+//
+//        }
+//    }
 
 
     @Test
@@ -42,10 +50,15 @@ public class CurrencyProviderTest {
         dto.setAsk(BigDecimal.valueOf(2.1));
 
         //when
-        rabbitTemplate.convertAndSend("rates_queue", dto);
+        currencyRateSender.send(dto);
 
         //then
-        CurrencyRatesDto received = (CurrencyRatesDto) rabbitTemplate.receiveAndConvert("rates_queue", 1000);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+
+        }
+        CurrencyRatesDto received = (CurrencyRatesDto) rabbitTemplate.receiveAndConvert(properties.getRatesQueueName(), 1000);
         assertThat(received.getCurrency()).isEqualTo("Test Currency");
         assertThat(received.getCode()).isEqualTo("TST");
         assertThat(received.getBid()).isEqualTo(BigDecimal.valueOf(1.5));
